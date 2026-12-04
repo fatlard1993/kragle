@@ -6,5 +6,6 @@
   "kragle.already_yours": "Already yours",
   "kragle.already_theirs": "%s glued this one",
   "kragle.not_yours": "%s glued this one; only they or an operator can take it off",
-  "kragle.refused": "Kragled by %s"
+  "kragle.refused": "Kragled by %s",
+  "kragle.in_area": "This is part of a kragled area; an operator's /unkragle takes it off"
 }

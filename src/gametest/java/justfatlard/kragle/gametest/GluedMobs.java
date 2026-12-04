@@ -57,7 +57,7 @@ public final class GluedMobs implements FabricClientGameTest {
 				owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Main.KRAGLE, 2));
 				use(owner, level, golem, false);
 				check(golem.getAttached(KragleMobs.GLUED) != null, "the bottle did not glue the golem");
-				check(golem.getAttached(KragleMobs.GLUED).id().equals(owner.getUUID()), "the glue is not the player's");
+				check(golem.getAttached(KragleMobs.GLUED).has(owner.getUUID()), "the glue is not the player's");
 				check(owner.getMainHandItem().getCount() == 1, "the bottle was not spent: " + owner.getMainHandItem());
 				check(golem.isPersistenceRequired(), "a glued golem may still despawn");
 

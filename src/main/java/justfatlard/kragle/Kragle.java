@@ -38,8 +38,8 @@ public final class Kragle {
 
 	/** Whether this player may break, move or unglue this block. */
 	public static boolean mayTouch(ServerLevel level, ServerPlayer player, BlockPos pos) {
-		KragleMarks.Owner owner = KragleMarks.get(level).ownerOf(pos);
-		return owner == null || owner.id().equals(player.getUUID()) || isOperator(player);
+		Glue glue = KragleMarks.get(level).ownerOf(pos);
+		return glue == null || glue.has(player.getUUID()) || isOperator(player);
 	}
 
 	public static void register() {
@@ -59,14 +59,14 @@ public final class Kragle {
 		if (state.isAir()) return InteractionResult.PASS;
 
 		KragleMarks marks = KragleMarks.get(server);
-		KragleMarks.Owner owner = marks.ownerOf(pos);
+		Glue owner = marks.ownerOf(pos);
 
 		if (player.isSecondaryUseActive()) return unglue(server, user, marks, owner, pos);
 
 		if (owner != null) {
 			user.sendSystemMessage(Component.translatable(
-				owner.id().equals(user.getUUID())
-					? "kragle.already_yours" : "kragle.already_theirs", owner.name())
+				owner.has(user.getUUID())
+					? "kragle.already_yours" : "kragle.already_theirs", owner.names())
 				.withStyle(ChatFormatting.GRAY), true);
 			return InteractionResult.SUCCESS;
 		}
@@ -83,16 +83,21 @@ public final class Kragle {
 	}
 
 	private static InteractionResult unglue(ServerLevel level, ServerPlayer user, KragleMarks marks,
-			KragleMarks.Owner owner, BlockPos pos) {
+			Glue owner, BlockPos pos) {
 		if (owner == null) return InteractionResult.PASS;
 
-		if (!owner.id().equals(user.getUUID()) && !isOperator(user)) {
-			user.sendSystemMessage(Component.translatable("kragle.not_yours", owner.name())
+		if (!owner.has(user.getUUID()) && !isOperator(user)) {
+			user.sendSystemMessage(Component.translatable("kragle.not_yours", owner.names())
 				.withStyle(ChatFormatting.RED), true);
 			return InteractionResult.SUCCESS;
 		}
 
-		marks.forget(pos);
+		// A bottle undoes what a bottle did. An area comes off whole or in boxes, by /unkragle.
+		if (!marks.forget(pos)) {
+			user.sendSystemMessage(Component.translatable("kragle.in_area")
+				.withStyle(ChatFormatting.GRAY), true);
+			return InteractionResult.SUCCESS;
+		}
 		level.playSound(null, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
 		user.sendSystemMessage(Component.translatable("kragle.unglued")
 			.withStyle(ChatFormatting.GRAY), true);

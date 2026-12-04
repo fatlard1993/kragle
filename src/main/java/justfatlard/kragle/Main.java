@@ -3,6 +3,7 @@ package justfatlard.kragle;
 import justfatlard.pandorical.api.ItemRegistration;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
@@ -78,6 +79,8 @@ public class Main implements ModInitializer {
 		KragleGuard.register();
 		KragleMobs.register();
 		WorkerGlue.register();
+		Bottle.register();
+		CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> KragleCommands.register(dispatcher));
 
 		if (FabricLoader.getInstance().isModLoaded("block-tip")) {
 			justfatlard.kragle.integration.KragleTips.register();

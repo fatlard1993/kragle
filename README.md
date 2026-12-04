@@ -22,6 +22,8 @@ Both the refusal and the glue say who to ask. A block that simply will not break
 
 With [block-tip](https://github.com/fatlard1993/block-tip) installed, a glued block's card says "Kragled by" and the name of whoever glued it, so the question is answered before anybody starts swinging.
 
+With [Web Map](https://github.com/fatlard1993/web-map) installed, its page shows the glued areas, and its glue button selects an area on the map and gives the `/kragle` and `/unkragle` commands for it.
+
 ## Mobs
 
 Right-click a mob with the Kragle and nothing hurts it but you and operators: not other players, not other mobs, not a blast, fire, lava, a fall or drowning. It still walks and works as it did; the glue keeps it from being broken, not from moving. A glued mob no longer despawns, and the glue goes with it wherever it goes. Sneak and right-click it with the bottle to take the glue off, as with a block.
@@ -29,6 +31,19 @@ Right-click a mob with the Kragle and nothing hurts it but you and operators: no
 A copper golem left to guard a door is the case it was made for. Wax one with honeycomb too: a fully weathered copper golem turns into a statue on its own, and that is not damage for the glue to stop.
 
 The void and `/kill` still end a glued mob, so an operator always has a way to be rid of one. Players cannot be glued.
+
+## Whole Areas
+
+Operators can glue an area at once, for whoever they name:
+
+- `/kragle <from> <to> [players...]` glues a box of blocks.
+- `/kragle columns <from> <to> [players...]` glues whole columns, from the bottom of the world to the top, between two `x z` corners.
+- `/unkragle <from> <to>` and `/unkragle columns <from> <to>` take the glue off everything in a box or in columns.
+- `/kragle list` says which areas are glued in the dimension you are in, and for whom.
+
+Name any number of players, online or not, as long as they have been on the server; with nobody named, the area is yours. Any of them can break blocks in it and hurt the mobs in it. Nobody else can. A Kragle the size of the area falls out of the sky, bursts in the middle, and the glue washes out to its edges. Taking it off lifts the glue off as smoke.
+
+An area is glued as a place, not block by block, so a block built in it later is glued too, and breaking one leaves the glue there for whatever comes next. The mobs standing in it when it is glued are glued with it; a mob that walks in afterwards is not. Whatever was glued in the box before, single blocks, mobs or part of another area, now belongs to the players just named. A bottle cannot take an area's glue off one of its blocks; `/unkragle` on that block can.
 
 ## Explosions
 

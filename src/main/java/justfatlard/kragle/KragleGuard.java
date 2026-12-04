@@ -26,10 +26,10 @@ public final class KragleGuard {
 			if (!(level instanceof ServerLevel server)) return true;
 			if (!(player instanceof ServerPlayer breaker)) return true;
 
-			KragleMarks.Owner owner = KragleMarks.get(server).ownerOf(pos);
+			Glue owner = KragleMarks.get(server).ownerOf(pos);
 			if (owner == null || Kragle.mayTouch(server, breaker, pos)) return true;
 
-			breaker.sendSystemMessage(Component.translatable("kragle.refused", owner.name())
+			breaker.sendSystemMessage(Component.translatable("kragle.refused", owner.names())
 				.withStyle(ChatFormatting.RED), true);
 			server.playSound(null, pos, SoundEvents.SHULKER_BOX_CLOSE, SoundSource.BLOCKS, 0.5F, 1.6F);
 			return false;
@@ -37,6 +37,7 @@ public final class KragleGuard {
 
 		// A block that is gone is not glued any more. The owner broke it, or an operator did;
 		// either way the mark outliving the block would glue whatever is built there next.
+		// An area's glue is on the place, so it stays for what is built there next.
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
 			if (level instanceof ServerLevel server) KragleMarks.get(server).forget(pos);
 		});

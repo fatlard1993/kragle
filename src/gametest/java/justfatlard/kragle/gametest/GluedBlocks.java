@@ -48,7 +48,7 @@ public final class GluedBlocks implements FabricClientGameTest {
 				owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Main.KRAGLE, 3));
 				use(owner, level, pos);
 				use(owner, level, other);
-				check(marks.isGlued(pos) && marks.ownerOf(pos).id().equals(owner.getUUID()), "the bottle did not glue the block");
+				check(marks.isGlued(pos) && marks.ownerOf(pos).has(owner.getUUID()), "the bottle did not glue the block");
 				check(owner.getMainHandItem().getCount() == 1, "a bottle was not spent per block: " + owner.getMainHandItem());
 
 				mallory.gameMode.destroyBlock(pos);

@@ -1,6 +1,7 @@
 package justfatlard.kragle.integration;
 
 import justfatlard.block_tip.api.BlockTipApi;
+import justfatlard.kragle.Glue;
 import justfatlard.kragle.KragleMarks;
 
 /**
@@ -16,8 +17,8 @@ public final class KragleTips {
 
 	public static void register() {
 		BlockTipApi.describe(PRIORITY, (level, pos, state, player) -> {
-			KragleMarks.Owner owner = KragleMarks.get(level).ownerOf(pos);
-			return owner == null ? null : "Kragled by " + owner.name();
+			Glue owner = KragleMarks.get(level).ownerOf(pos);
+			return owner == null ? null : "Kragled by " + owner.names();
 		});
 	}
 }

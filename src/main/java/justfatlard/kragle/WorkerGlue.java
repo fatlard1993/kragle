@@ -20,9 +20,9 @@ public final class WorkerGlue {
 		PandoricalApi.workRights().register(new WorkRightsApi.Rights() {
 			@Override
 			public boolean refusesBreaking(ServerLevel level, @Nullable UUID owner, BlockPos pos, BlockState state) {
-				KragleMarks marks = KragleMarks.get(level);
-				if (!marks.isGlued(pos)) return false;
-				return owner == null || !owner.equals(marks.ownerOf(pos).id());
+				Glue glue = KragleMarks.get(level).ownerOf(pos);
+				if (glue == null) return false;
+				return owner == null || !glue.has(owner);
 			}
 		});
 	}
