@@ -55,7 +55,7 @@ public class Main implements ModInitializer {
 				return marks.count() > 0 && marks.isGlued(pos);
 			});
 		} catch (LinkageError older) {
-			System.err.println("[" + MOD_ID + "] Pandorical is older than 15.37.0, so explosions can break glued blocks");
+			LOGGER.warn("Pandorical is older than 15.37.0, so explosions can break glued blocks");
 		}
 		if (PandoricalApi.isAvailable()) {
 			PandoricalApi.content().registerItem(MOD_ID + ":kragle", new ItemRegistration()
