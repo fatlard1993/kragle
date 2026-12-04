@@ -4,6 +4,9 @@
     "Sneak and use it again on something you glued and the glue comes off."
   ],
   "versions": {
+    "1.1.1": [
+      "A glued block holds against any mod's worker, such as a copper golem or an NPC, unless the worker's owner glued it."
+    ],
     "1.1.0": [
       "Glue a mob: right-click it with the Kragle and nothing hurts it but you and operators, not players, mobs, blasts, fire, lava, falls or drowning. It still moves, no longer despawns, and sneak and right-click takes the glue off. The void and /kill still end one."
     ],
