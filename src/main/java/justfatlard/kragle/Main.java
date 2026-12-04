@@ -76,6 +76,7 @@ public class Main implements ModInitializer {
 
 		Kragle.register();
 		KragleGuard.register();
+		KragleMobs.register();
 
 		if (FabricLoader.getInstance().isModLoaded("block-tip")) {
 			justfatlard.kragle.integration.KragleTips.register();

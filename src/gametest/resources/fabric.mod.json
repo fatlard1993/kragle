@@ -8,7 +8,8 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
-			"justfatlard.kragle.gametest.SmokeTest"
+			"justfatlard.kragle.gametest.SmokeTest",
+			"justfatlard.kragle.gametest.GluedMobs"
 		]
 	},
 	"depends": {
