@@ -41,7 +41,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * {@code /kragle} on a box, for the player and a second owner who is offline: every block in it holds
- * against a stranger and a blast, as do an item frame and a painting hung in it, a co-owner breaks one and empties the frame, a cow in it is glued for both, and a block a
+ * against a stranger and a blast, a stranger cannot build in it or against it while an owner can, as do an item frame and a painting hung in it, a co-owner breaks one and empties the frame, a cow in it is glued for both, and a block a
  * bottle glued there first is taken over. A bottle cannot take an area's glue off. {@code /unkragle} on
  * half the box frees that half, mobs included, and leaves the rest; on whole columns it frees it all.
  * Glue with several owners, and glue saved before there could be several, read back from disk.
@@ -96,6 +96,17 @@ public final class GluedAreas implements FabricClientGameTest {
 				BlockPos middle = a.offset(2, 1, 2);
 				mallory.gameMode.destroyBlock(middle);
 				check(level.getBlockState(middle).is(Blocks.STONE), "a stranger broke a block in a glued area");
+				mallory.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Blocks.COBBLESTONE, 2));
+				mallory.gameMode.useItemOn(mallory, level, mallory.getMainHandItem(), InteractionHand.MAIN_HAND,
+					new BlockHitResult(Vec3.atCenterOf(b), Direction.UP, b, false));
+				check(level.getBlockState(b.above()).isAir(), "a stranger built in a glued area");
+				mallory.gameMode.useItemOn(mallory, level, mallory.getMainHandItem(), InteractionHand.MAIN_HAND,
+					new BlockHitResult(Vec3.atCenterOf(a), Direction.WEST, a, false));
+				check(level.getBlockState(a.west()).isAir(), "a stranger built against a glued area from outside it");
+				ann.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Blocks.COBBLESTONE));
+				ann.gameMode.useItemOn(ann, level, ann.getMainHandItem(), InteractionHand.MAIN_HAND,
+					new BlockHitResult(Vec3.atCenterOf(a), Direction.WEST, a, false));
+				check(level.getBlockState(a.west()).is(Blocks.COBBLESTONE), "an owner could not build against the area");
 				level.explode(null, b.getX() + 0.5, b.getY() + 1.5, b.getZ() + 0.5, 3F, Level.ExplosionInteraction.TNT);
 				check(level.getBlockState(b).is(Blocks.STONE), "a blast took a block in a glued area");
 				check(!frame.isRemoved(), "a blast knocked down an item frame in a glued area");

@@ -26,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * A bottle on a block: another player cannot break it, a blast beside it takes the stone round it and
- * leaves it, another player cannot unglue it, and the player who glued it can. Unglued, anybody breaks it;
+ * leaves it, another player cannot build against it or unglue it, its own player can build against it, and the player who glued it can. Unglued, anybody breaks it;
  * and a glued block its owner breaks leaves no glue behind for whatever is built there next.
  */
 public final class GluedBlocks implements FabricClientGameTest {
@@ -53,6 +53,15 @@ public final class GluedBlocks implements FabricClientGameTest {
 
 				mallory.gameMode.destroyBlock(pos);
 				check(level.getBlockState(pos).is(Blocks.STONE), "another player broke a glued block");
+				mallory.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Blocks.COBBLESTONE));
+				mallory.gameMode.useItemOn(mallory, level, mallory.getMainHandItem(), InteractionHand.MAIN_HAND,
+					new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+				check(level.getBlockState(pos.above()).isAir(), "another player built against a glued block");
+				owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Blocks.COBBLESTONE));
+				owner.gameMode.useItemOn(owner, level, owner.getMainHandItem(), InteractionHand.MAIN_HAND,
+					new BlockHitResult(Vec3.atCenterOf(other), Direction.UP, other, false));
+				check(level.getBlockState(other.above()).is(Blocks.COBBLESTONE), "the player who glued it could not build against it");
+				owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Main.KRAGLE));
 
 				level.explode(null, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 3F, Level.ExplosionInteraction.TNT);
 				check(level.getBlockState(pos).is(Blocks.STONE), "a blast took a glued block");
