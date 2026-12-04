@@ -25,6 +25,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.NameAndId;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.entity.decoration.painting.Painting;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.cow.Cow;
@@ -36,7 +41,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * {@code /kragle} on a box, for the player and a second owner who is offline: every block in it holds
- * against a stranger and a blast, a co-owner breaks one, a cow in it is glued for both, and a block a
+ * against a stranger and a blast, as do an item frame and a painting hung in it, a co-owner breaks one and empties the frame, a cow in it is glued for both, and a block a
  * bottle glued there first is taken over. A bottle cannot take an area's glue off. {@code /unkragle} on
  * half the box frees that half, mobs included, and leaves the rest; on whole columns it frees it all.
  * Glue with several owners, and glue saved before there could be several, read back from disk.
@@ -71,8 +76,18 @@ public final class GluedAreas implements FabricClientGameTest {
 				cow.setNoAi(true);
 				level.addFreshEntity(cow);
 
+				BlockPos pillar = a.offset(3, 3, 3);
+				level.setBlockAndUpdate(pillar, Blocks.STONE.defaultBlockState());
+				ItemFrame frame = new ItemFrame(level, pillar.south(), Direction.SOUTH);
+				frame.setItem(new ItemStack(Items.DIAMOND));
+				level.addFreshEntity(frame);
+				Painting painting = Painting.create(level, pillar.north(), Direction.NORTH).orElse(null);
+				check(painting != null, "no painting fits on the pillar");
+				level.addFreshEntity(painting);
+
 				run(server, level, "kragle %d %d %d %d %d %d %s Ann".formatted(a.getX(), a.getY(), a.getZ(),
 					b.getX(), b.getY() + 2, b.getZ(), owner.getName().getString()));
+				check(!frame.isRemoved() && frame.getItem().is(Items.DIAMOND) && !painting.isRemoved(), "frame or painting gone before the blast: " + frame.isRemoved() + " " + frame.getItem() + " " + painting.isRemoved());
 				Glue glue = marks.ownerOf(a.offset(3, 1, 3));
 				check(glue != null && glue.has(owner.getUUID()) && glue.has(ANN), "the area is not glued for both owners: " + glue);
 				check(marks.ownerOf(bottled).has(ANN), "the area did not take over the block the bottle glued");
@@ -83,6 +98,18 @@ public final class GluedAreas implements FabricClientGameTest {
 				check(level.getBlockState(middle).is(Blocks.STONE), "a stranger broke a block in a glued area");
 				level.explode(null, b.getX() + 0.5, b.getY() + 1.5, b.getZ() + 0.5, 3F, Level.ExplosionInteraction.TNT);
 				check(level.getBlockState(b).is(Blocks.STONE), "a blast took a block in a glued area");
+				check(!frame.isRemoved(), "a blast knocked down an item frame in a glued area");
+				check(frame.getItem().is(Items.DIAMOND), "a blast took the item out of a frame in a glued area: " + frame.getItem());
+				check(!painting.isRemoved(), "a blast knocked down a painting in a glued area");
+
+				mallory.attack(frame);
+				mallory.attack(painting);
+				check(frame.getItem().is(Items.DIAMOND) && !painting.isRemoved(), "a stranger took the item out of a frame or knocked down a painting in a glued area");
+				mallory.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.EMERALD));
+				InteractionResult turned = UseEntityCallback.EVENT.invoker().interact(mallory, level, InteractionHand.MAIN_HAND, frame, null);
+				check(turned == InteractionResult.FAIL, "a stranger was let at a frame in a glued area: " + turned);
+				ann.attack(frame);
+				check(frame.getItem().isEmpty(), "an owner could not take the item out of a frame in the area");
 
 				ann.gameMode.destroyBlock(middle);
 				check(level.getBlockState(middle).isAir(), "an owner named on the command could not break a block in the area");
@@ -104,6 +131,8 @@ public final class GluedAreas implements FabricClientGameTest {
 				run(server, level, "unkragle columns %d %d %d %d".formatted(a.getX() - 1, a.getZ() - 1, b.getX() + 1, b.getZ() + 1));
 				check(marks.areas().isEmpty() && !marks.isGlued(b), "/unkragle columns left glue behind: " + marks.areas());
 				check(cow.getAttached(KragleMobs.GLUED) == null, "/unkragle left the cow glued");
+				mallory.attack(painting);
+				check(painting.isRemoved(), "a stranger could not knock down a painting once unkragled");
 
 				// Glue that has been saved and read back, with several owners and with the one it always had.
 				run(server, level, "kragle %d %d %d %d %d %d %s Ann".formatted(a.getX(), a.getY(), a.getZ(), b.getX(), b.getY(), b.getZ(), owner.getName().getString()));
@@ -124,7 +153,7 @@ public final class GluedAreas implements FabricClientGameTest {
 				check(oldGlue != null && oldGlue.names().equals("Ann") && oldGlue.has(ANN), "glue saved before several owners did not read back: " + oldGlue);
 
 				run(server, level, "unkragle %d %d %d %d %d %d".formatted(a.getX(), a.getY(), a.getZ(), b.getX(), b.getY(), b.getZ()));
-				return "an area glued for two held against a stranger and a blast, gave way to a co-owner, glued its cow and"
+				return "an area glued for two held against a stranger and a blast, its frame and painting too, gave way to a co-owner, glued its cow and"
 					+ " took over a bottle's block; /unkragle freed half and then all of it, and its owners survived a save";
 			});
 			System.out.println("[kragle test] " + result);

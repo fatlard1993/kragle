@@ -18,6 +18,9 @@
       "justfatlard.kragle.Main"
     ]
   },
+  "mixins": [
+    "kragle.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=${loaderVersion}",
     "fabric-api": "${fabricApiVersion}",

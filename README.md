@@ -43,7 +43,7 @@ Operators can glue an area at once, for whoever they name:
 
 Name any number of players, online or not, as long as they have been on the server; with nobody named, the area is yours. Any of them can break blocks in it and hurt the mobs in it. Nobody else can. A Kragle the size of the area falls out of the sky, bursts in the middle, and the glue washes out to its edges. Taking it off lifts the glue off as smoke.
 
-An area is glued as a place, not block by block, so a block built in it later is glued too, and breaking one leaves the glue there for whatever comes next. The mobs standing in it when it is glued are glued with it; a mob that walks in afterwards is not. Whatever was glued in the box before, single blocks, mobs or part of another area, now belongs to the players just named. A bottle cannot take an area's glue off one of its blocks; `/unkragle` on that block can.
+An area is glued as a place, not block by block, so a block built in it later is glued too, and breaking one leaves the glue there for whatever comes next. The mobs standing in it when it is glued are glued with it; a mob that walks in afterwards is not. Item frames and paintings hung in it are glued as its blocks are, including ones hung later: nobody else takes one down, takes a frame's item out, puts one in or turns it, and no blast or piston moves one. Whatever was glued in the box before, single blocks, mobs or part of another area, now belongs to the players just named. A bottle cannot take an area's glue off one of its blocks; `/unkragle` on that block can.
 
 ## Explosions
 
