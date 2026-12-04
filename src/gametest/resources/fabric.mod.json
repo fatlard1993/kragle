@@ -9,6 +9,7 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.kragle.gametest.SmokeTest",
+			"justfatlard.kragle.gametest.GluedBlocks",
 			"justfatlard.kragle.gametest.GluedMobs"
 		]
 	},
