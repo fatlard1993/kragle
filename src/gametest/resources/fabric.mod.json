@@ -12,7 +12,8 @@
 			"justfatlard.kragle.gametest.GluedBlocks",
 			"justfatlard.kragle.gametest.GluedMobs",
 			"justfatlard.kragle.gametest.GluedAreas",
-			"justfatlard.kragle.gametest.GluedFluids"
+			"justfatlard.kragle.gametest.GluedFluids",
+			"justfatlard.kragle.gametest.GluedWorld"
 		]
 	},
 	"depends": {

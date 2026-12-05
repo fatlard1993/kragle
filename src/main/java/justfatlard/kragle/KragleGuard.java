@@ -98,7 +98,7 @@ public final class KragleGuard {
 		KragleMarks marks = KragleMarks.get(level);
 		if (marks.count() == 0) return false;
 		Glue glue = marks.ownerOf(into);
-		return glue != null && !glue.equals(marks.ownerOf(into.relative(way.getOpposite())));
+		return glue != null && !glue.sameOwners(marks.ownerOf(into.relative(way.getOpposite())));
 	}
 
 	/** Whether fire leaves this block standing: no fire takes a glued block, as no blast does. */

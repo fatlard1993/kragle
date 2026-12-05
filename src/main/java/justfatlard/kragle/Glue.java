@@ -31,6 +31,13 @@ public record Glue(List<Owner> owners) {
 		return false;
 	}
 
+	/** Whether the same players hold both, whatever names each was saved with and in whatever order. */
+	public boolean sameOwners(Glue other) {
+		if (other == null || other.owners.size() != this.owners.size()) return false;
+		for (Owner owner : other.owners) if (!has(owner.id())) return false;
+		return true;
+	}
+
 	/** "Ann", "Ann and Bo", "Ann, Bo and Cy". */
 	public String names() {
 		List<String> names = this.owners.stream().map(Owner::name).toList();

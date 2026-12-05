@@ -22,6 +22,10 @@ Nobody else builds onto glue either: a block cannot go down against a glued bloc
 
 Water and lava keep the same rule. Nobody else empties a bucket in or against glue, or fills one from a glued pool. Neither flows into glue from outside it, so a flood cannot wash out glued torches and lava cannot turn glued water to stone, while water an owner pours inside their own area flows as ever. Fire burns no glued block.
 
+Nor does anything that answers to nobody take glue apart. Endermen leave glued blocks where they are and set nothing down in glue. Zombies do not break down glued doors or trample glued turtle eggs. Sheep do not graze glued grass, rabbits leave glued carrots, silverfish do not hide in glued stone, and ravagers, the Wither and the dragon go round or stop at it. Glued farmland is not trampled, glued crops, frogspawn and powder snow are not broken by what goes through them, and sand or an anvil does not land in a glued place. A projectile, or a boat on lily pads, answers to whoever shot or steers it, so a stranger's arrow sets off no glued TNT and shatters no glued pot, and nobody else's flint and steel lights glued TNT.
+
+A piston or a dispenser works on glue only when it is glued the same. An owner's piston door inside their area still opens, but a stranger's piston outside it moves nothing in or out, and a stranger's dispenser facing it does nothing at all. Villagers still harvest and replant glued crops, since that is a farm working, and glue holds a block in place rather than as it is, so a bee can still grow a glued crop and a fox can still eat berries off a glued bush.
+
 Both the refusal and the glue say who to ask. A block that simply will not break and says nothing reads as a bug rather than as somebody's.
 
 With [block-tip](https://github.com/fatlard1993/block-tip) installed, a glued block's card says "Kragled by" and the name of whoever glued it, so the question is answered before anybody starts swinging.
