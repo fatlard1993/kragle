@@ -32,6 +32,8 @@ Both the refusal and the glue say who to ask. A block that simply will not break
 
 With [block-tip](https://github.com/fatlard1993/block-tip) installed, a glued block's card says "Kragled by" and the name of whoever glued it, so the question is answered before anybody starts swinging.
 
+With [Knick Knacks](https://github.com/fatlard1993/knick-knacks) installed, a loaf, book or potion set down on a glued block, or anywhere in a glued area, is glued with it, and nobody else sets one down there.
+
 With [Web Map](https://github.com/fatlard1993/web-map) installed, its page shows the glued areas, and its glue button selects an area on the map and gives the `/kragle` and `/unkragle` commands for it.
 
 ## Mobs
