@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Generate Kragle's mod menu icon: the bottle, on the block it protects.
+"""Generate Kragle's mod menu icon: a brick wall blown open, and the one glued
+block still hanging in the middle of the hole.
 
-The mod is one item and what it does to a block, so the icon is both: the kragle bottle
-over stone brick. The stone is the ground rather than the subject, and is what the glass
-reads against.
+A glued block is taken out of the blast and everything round it goes as it
+would have, so the icon is the moment after: a ragged hole through a brick
+wall down to the grass, brick shards in the air, and in the middle of it one
+brick block left where it was, glue running off its top edge and a dark line
+round it so it holds against the sky. The kragle bottle stands on the grass
+in front. Front-on, every block and the bottle at two icon pixels to a texel.
 
-Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow, the same
-script generated art approach as the rest of the suite. Deterministic: re-running produces
-identical bytes.
+Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow,
+the same script generated art approach as the rest of the suite.
+Deterministic: re-running produces identical bytes. Source pixels are read
+straight out of the vanilla Minecraft jar and the mod's own bottle texture,
+scaled nearest neighbour, never smoothed.
 
 Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
+
 
 import glob
 import os
@@ -22,12 +29,11 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "src/main/resources/assets/kragle/icon.png")
 
-CLEAR = (0, 0, 0, 0)
 _JAR = None
 
 
 def minecraft_version():
-    """The version this mod targets, so the sprite is cut from the same jar the
+    """The version this mod targets, so the icon is cut from the same jar the
     mod is built against rather than whatever happens to be cached."""
     path = os.path.join(HERE, "gradle.properties")
     if not os.path.exists(path):
@@ -191,53 +197,99 @@ def write_png(path, pixels):
     print("wrote %s (%dx%d)" % (path, width, height))
 
 
-def scale(pixels, n):
-    """Nearest neighbour only: these are pixel textures, never smooth them."""
-    return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
-
-
-def blank(size=16):
-    return [[CLEAR] * size for _ in range(size)]
-
-
-def stamp(sprite, art, left, top):
-    """Lay art onto the sprite at (left, top); transparent source pixels leave
-    the sprite alone."""
-    for y, row in enumerate(art):
-        for x, px in enumerate(row):
-            if px[3] and 0 <= top + y < len(sprite) and 0 <= left + x < len(sprite[0]):
-                sprite[top + y][left + x] = px
-    return sprite
-
-
-def crop(pixels, left, top, width, height):
-    return [row[left:left + width] for row in pixels[top:top + height]]
+def shade(px, factor):
+    return (min(255, int(px[0] * factor)), min(255, int(px[1] * factor)),
+            min(255, int(px[2] * factor)), px[3])
 
 
 
-def here(path):
-    """A texture this mod ships, read from the repo rather than the jar."""
-    with open(os.path.join(HERE, path), "rb") as f:
-        return decode_png(f.read())
+
+SIZE = 128
+K = 2                                   # icon pixels to a texel, everywhere
+MOD = os.path.join(HERE, "src/main/resources/assets/kragle/textures/item/kragle.png")
+SKY = (0x8E, 0xB4, 0xEC, 0xFF)
+RIM = (0x16, 0x17, 0x1C, 0xFF)
+# the glue, from the bottle's own contents
+GLUE_LIGHT, GLUE_MID, GLUE_DARK = (0xEE, 0xEC, 0xE2), (0xB7, 0xB6, 0xAE), (0x8F, 0x8E, 0x88)
+GLUE_ALPHA = 235
+GROUND = 104                            # top of the grass
+CX = 48                                 # left edge of the glued block's column
+GLUED = (0, 1)                          # (column, row) of the glued block
+# the blast hole: (column, row) of the bricks it took, row 0 on the grass
+GONE = {(-1, 1), (1, 1), (0, 0), (0, 2), (-1, 2), (1, 0)}
+# glue runs down the glued block's face: (texel column, length)
+DRIPS = ((1, 5), (5, 8), (10, 4), (13, 7))
+# shards of brick in the air: (x, y, texels square)
+SHARDS = ((52, 14, 4), (20, 18, 3), (22, 50, 4), (98, 56, 3), (58, 84, 3))
+BOTTLE = (88, 84)
 
 
-def sample(pixels, width, height):
-    """Nearest neighbour to any size, up or down. Pixel art is never smoothed."""
-    src_h, src_w = len(pixels), len(pixels[0])
-    return [[pixels[y * src_h // height][x * src_w // width] for x in range(width)]
-            for y in range(height)]
+def blit(px, tex, x0, y0, k=K, light=1.0):
+    for y in range(len(tex) * k):
+        for x in range(len(tex[0]) * k):
+            p = tex[y // k][x // k]
+            if p[3] and 0 <= x0 + x < SIZE and 0 <= y0 + y < SIZE:
+                px[y0 + y][x0 + x] = shade(p, light)
 
 
-def fill(colour, size=16):
-    return [[colour] * size for _ in range(size)]
+def sprite(px, tex, x0, y0, k=K):
+    """A sprite with a 1px dark outline, so it holds against any ground."""
+    h, w = len(tex) * k, len(tex[0]) * k
+
+    def solid(x, y):
+        return 0 <= x < w and 0 <= y < h and tex[y // k][x // k][3] > 0
+    for y in range(-1, h + 1):
+        for x in range(-1, w + 1):
+            if not solid(x, y) and any(solid(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                if 0 <= x0 + x < SIZE and 0 <= y0 + y < SIZE:
+                    px[y0 + y][x0 + x] = RIM
+    blit(px, tex, x0, y0, k)
+
+
+def glue(px, gx, gy):
+    def coat(u, v, colour):
+        for a in range(K):
+            for b in range(K):
+                x, y = gx + u * K + a, gy + v * K + b
+                p = px[y][x]
+                f = GLUE_ALPHA / 255
+                px[y][x] = tuple(int(colour[i] * f + p[i] * (1 - f)) for i in range(3)) + (255,)
+    for u in range(16):
+        coat(u, 0, GLUE_LIGHT)
+        coat(u, 1, GLUE_MID if u % 5 else GLUE_LIGHT)
+    for du, n in DRIPS:
+        for v in range(2, n):
+            coat(du, v, GLUE_LIGHT)
+            coat(du + 1, v, GLUE_MID)
+        coat(du, n, GLUE_DARK)
+        coat(du + 1, n, GLUE_DARK)
 
 
 def build_icon():
-    sprite = [row[:] for row in vanilla("block/stone_bricks.png")]
-    stamp(sprite, here("src/main/resources/assets/kragle/textures/item/kragle.png"), 0, 0)
-    return scale(sprite, 8)
+    bricks = vanilla("block/bricks.png")
+    grass = vanilla("block/grass_block_side.png")
+    bottle = decode_png(open(MOD, "rb").read())
+    px = [[SKY] * SIZE for _ in range(SIZE)]
+    # the grass the wall stands on
+    for x in range(-16, SIZE, 16 * K):
+        blit(px, grass, x, GROUND, light=0.85)
+    # the wall, five columns wide and four rows high, the hole blown in it
+    for col in (-2, -1, 0, 1, 2):
+        for row in range(4):
+            if (col, row) in GONE:
+                continue
+            blit(px, bricks, CX + 16 * K * col, GROUND - 16 * K * (row + 1))
+    gx, gy = CX + 16 * K * GLUED[0], GROUND - 16 * K * (GLUED[1] + 1)
+    glue(px, gx, gy)
+    for x in range(gx - 1, gx + 16 * K + 1):
+        px[gy - 1][x] = px[gy + 16 * K][x] = RIM
+    for y in range(gy - 1, gy + 16 * K + 1):
+        px[y][gx - 1] = px[y][gx + 16 * K] = RIM
+    for x, y, s in SHARDS:
+        sprite(px, [row[:s] for row in bricks[:s]], x, y)
+    sprite(px, bottle, *BOTTLE)
+    return px
+
 
 if __name__ == "__main__":
-    icon = build_icon()
-    assert len(icon) == 128 and len(icon[0]) == 128, "mod menu icons are 128x128"
-    write_png(OUT, icon)
+    write_png(OUT, build_icon())
