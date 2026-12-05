@@ -7,7 +7,8 @@
     "1.2.0": [
       "/kragle glues a whole area for the players an operator names, any of whom may break blocks in it and hurt its mobs, and a Kragle the size of the area falls out of the sky and splashes over it. /unkragle takes the glue off an area, and /kragle list says which are glued.",
       "Item frames and paintings in a glued area are glued with it: nobody else takes one down, empties or fills a frame, or turns its item, and no blast or piston moves one.",
-      "Nobody but its owners and operators can put a block down against a glued block or in a glued area."
+      "Nobody but its owners and operators can put a block down against a glued block or in a glued area.",
+      "Water and lava no longer get round glue: nobody else empties or fills a bucket there, neither flows into glue from outside it, and fire burns no glued block."
     ],
     "1.1.1": [
       "A glued block holds against any mod's worker, such as a copper golem or an NPC, unless the worker's owner glued it."

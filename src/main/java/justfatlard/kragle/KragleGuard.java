@@ -4,6 +4,8 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -23,7 +25,11 @@ import net.minecraft.sounds.SoundSource;
  * <p>Nor does anybody else build onto glue: no block goes down in a glued place, or against a glued
  * block, but by the glue's owners and operators. A wall of somebody else's built flush against a
  * glued door, or a chest dropped in a glued area that its own placer could then never take back, is
- * the glue being used against its owner.
+ * the glue being used against its owner. A bucket of water or lava is put down by the same rule, and
+ * one is not filled from a glued place either.
+ *
+ * <p>Water and lava are the way round all of that, so neither flows into glue from outside it, and
+ * fire, lava's other way in, burns no glued block.
  */
 public final class KragleGuard {
 	private KragleGuard() {}
@@ -52,10 +58,14 @@ public final class KragleGuard {
 
 	/** Whether this block, about to be put down, would go in or against glue its placer may not touch. */
 	public static boolean refusesPlacing(BlockPlaceContext context) {
-		if (!(context.getLevel() instanceof ServerLevel level) || !(context.getPlayer() instanceof ServerPlayer placer)) return false;
+		return context.getLevel() instanceof ServerLevel level && context.getPlayer() instanceof ServerPlayer placer
+			&& refusesPlacing(level, placer, context.getClickedPos());
+	}
+
+	/** Whether a block or a bucket of water or lava put down here would go in or against glue its placer may not touch. */
+	public static boolean refusesPlacing(ServerLevel level, ServerPlayer placer, BlockPos pos) {
 		KragleMarks marks = KragleMarks.get(level);
 		if (marks.count() == 0) return false;
-		BlockPos pos = context.getClickedPos();
 		Glue blocking = theirs(level, marks, placer, pos);
 		for (Direction side : Direction.values()) {
 			if (blocking != null) break;
@@ -67,6 +77,33 @@ public final class KragleGuard {
 		// The client put the block down already and spent the item; show it neither happened.
 		placer.containerMenu.sendAllDataToRemote();
 		return true;
+	}
+
+	/** Whether filling a bucket here would take water or lava out of a glued place its filler may not touch. */
+	public static boolean refusesDraining(ServerLevel level, ServerPlayer player, BlockPos pos) {
+		Glue glue = KragleMarks.get(level).ownerOf(pos);
+		if (glue == null || Kragle.mayTouch(level, player, pos)) return false;
+		player.sendSystemMessage(Component.translatable("kragle.refused", glue.names()).withStyle(ChatFormatting.RED), true);
+		player.containerMenu.sendAllDataToRemote();
+		return true;
+	}
+
+	/**
+	 * Whether water or lava flowing from one place into the next is stopped there: it flows into a glued
+	 * place only from a place with the same glue, so an owner's fountain runs inside their area while
+	 * nobody's flood washes out what is glued, and no lava turns glued water to stone.
+	 */
+	public static boolean stopsFlow(LevelAccessor accessor, BlockPos into, Direction way) {
+		if (!(accessor instanceof ServerLevel level)) return false;
+		KragleMarks marks = KragleMarks.get(level);
+		if (marks.count() == 0) return false;
+		Glue glue = marks.ownerOf(into);
+		return glue != null && !glue.equals(marks.ownerOf(into.relative(way.getOpposite())));
+	}
+
+	/** Whether fire leaves this block standing: no fire takes a glued block, as no blast does. */
+	public static boolean fireproof(Level level, BlockPos pos) {
+		return level instanceof ServerLevel server && KragleMarks.get(server).isGlued(pos);
 	}
 
 	private static Glue theirs(ServerLevel level, KragleMarks marks, ServerPlayer player, BlockPos pos) {

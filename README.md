@@ -20,6 +20,8 @@ The player who glued it, and operators. Nobody else, including whoever owns the 
 
 Nobody else builds onto glue either: a block cannot go down against a glued block, or anywhere in a glued area, except by its owners and operators. Otherwise a wall built flush against a glued door, or a chest dropped in somebody's glued area that its own placer could then never take back, turns the glue against its owner.
 
+Water and lava keep the same rule. Nobody else empties a bucket in or against glue, or fills one from a glued pool. Neither flows into glue from outside it, so a flood cannot wash out glued torches and lava cannot turn glued water to stone, while water an owner pours inside their own area flows as ever. Fire burns no glued block.
+
 Both the refusal and the glue say who to ask. A block that simply will not break and says nothing reads as a bug rather than as somebody's.
 
 With [block-tip](https://github.com/fatlard1993/block-tip) installed, a glued block's card says "Kragled by" and the name of whoever glued it, so the question is answered before anybody starts swinging.

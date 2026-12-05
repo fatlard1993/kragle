@@ -5,7 +5,10 @@
   "mixins": [
     "HangingHurtMixin",
     "ItemFrameHurtMixin",
-    "BlockPlaceMixin"
+    "BlockPlaceMixin",
+    "BucketMixin",
+    "FluidSpreadMixin",
+    "FireBurnMixin"
   ],
   "injectors": {
     "defaultRequire": 1

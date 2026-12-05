@@ -11,7 +11,8 @@
 			"justfatlard.kragle.gametest.SmokeTest",
 			"justfatlard.kragle.gametest.GluedBlocks",
 			"justfatlard.kragle.gametest.GluedMobs",
-			"justfatlard.kragle.gametest.GluedAreas"
+			"justfatlard.kragle.gametest.GluedAreas",
+			"justfatlard.kragle.gametest.GluedFluids"
 		]
 	},
 	"depends": {
