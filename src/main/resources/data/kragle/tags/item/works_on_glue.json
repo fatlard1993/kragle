@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:lead",
+    "minecraft:minecart",
+    "minecraft:chest_minecart",
+    "minecraft:furnace_minecart",
+    "minecraft:hopper_minecart",
+    "minecraft:tnt_minecart",
+    "minecraft:ender_eye",
+    "minecraft:filled_map",
+    "minecraft:compass"
+  ]
+}

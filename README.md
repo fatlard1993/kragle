@@ -26,6 +26,8 @@ Nor does anything that answers to nobody take glue apart. Endermen leave glued b
 
 A piston or a dispenser works on glue only when it is glued the same. An owner's piston door inside their area still opens, but a stranger's piston outside it moves nothing in or out, and a stranger's dispenser facing it does nothing at all. Villagers still harvest and replant glued crops, since that is a farm working, and glue holds a block in place rather than as it is, so a bee can still grow a glued crop and a fox can still eat berries off a glued bush.
 
+Nor do anybody else's tools change it. An axe does not strip a glued log, a hoe does not till glued grass, and shears do not carve a glued pumpkin. Bone meal, honeycomb, flint and steel, a brush on suspicious sand and a spawn egg on a spawner do nothing either, nor does a candle on a cake or dye, ink or wax on a sign, and nobody else opens a glued sign to rewrite it. Using a glued block stays open to anyone, as with a chest: a jukebox, a cauldron, a composter, a flower pot, a sign's click. So do the few items that leave a block as it was, such as a lead on a fence, a minecart on a rail or an eye of ender in a portal frame; an operator can add to that list with the `kragle:works_on_glue` item tag.
+
 Both the refusal and the glue say who to ask. A block that simply will not break and says nothing reads as a bug rather than as somebody's.
 
 With [block-tip](https://github.com/fatlard1993/block-tip) installed, a glued block's card says "Kragled by" and the name of whoever glued it, so the question is answered before anybody starts swinging.
@@ -34,7 +36,7 @@ With [Web Map](https://github.com/fatlard1993/web-map) installed, its page shows
 
 ## Mobs
 
-Right-click a mob with the Kragle and nothing hurts it but you and operators: not other players, not other mobs, not a blast, fire, lava, a fall or drowning. It still walks and works as it did; the glue keeps it from being broken, not from moving. A glued mob no longer despawns, and the glue goes with it wherever it goes. Sneak and right-click it with the bottle to take the glue off, as with a block.
+Right-click a mob with the Kragle and nothing hurts it but you and operators: not other players, not other mobs, not a blast, fire, lava, a fall or drowning. It still walks and works as it did; the glue keeps it from being broken, not from moving. Nobody else's lead, name tag, bucket, shears or dye works on it either; that list is the `kragle:refused_on_glued_mobs` item tag. A glued mob no longer despawns, and the glue goes with it wherever it goes. Sneak and right-click it with the bottle to take the glue off, as with a block.
 
 A copper golem left to guard a door is the case it was made for. Wax one with honeycomb too: a fully weathered copper golem turns into a statue on its own, and that is not damage for the glue to stop.
 

@@ -30,7 +30,11 @@
     "FarmlandMixin",
     "TurtleEggMixin",
     "FrogspawnMixin",
-    "PowderSnowMixin"
+    "PowderSnowMixin",
+    "ToolUseMixin",
+    "RemakeBlockMixin",
+    "SignEditMixin",
+    "BrushMixin"
   ],
   "injectors": {
     "defaultRequire": 1

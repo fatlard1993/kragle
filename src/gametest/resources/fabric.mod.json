@@ -13,7 +13,8 @@
 			"justfatlard.kragle.gametest.GluedMobs",
 			"justfatlard.kragle.gametest.GluedAreas",
 			"justfatlard.kragle.gametest.GluedFluids",
-			"justfatlard.kragle.gametest.GluedWorld"
+			"justfatlard.kragle.gametest.GluedWorld",
+			"justfatlard.kragle.gametest.GluedTools"
 		]
 	},
 	"depends": {

@@ -79,6 +79,7 @@ public class Main implements ModInitializer {
 		KragleGuard.register();
 		KragleMobs.register();
 		KragleFrames.register();
+		KragleTools.register();
 		WorkerGlue.register();
 		Bottle.register();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> KragleCommands.register(dispatcher));
