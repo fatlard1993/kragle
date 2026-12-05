@@ -34,7 +34,13 @@
     "ToolUseMixin",
     "RemakeBlockMixin",
     "SignEditMixin",
-    "BrushMixin"
+    "BrushMixin",
+    "LecternBookAccess",
+    "LecternTakeMixin",
+    "ShelfTakeMixin",
+    "JukeboxTakeMixin",
+    "FlowerPotTakeMixin",
+    "CakeEatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -31,6 +31,11 @@ import net.minecraft.world.level.Level;
  * carving a pumpkin, a candle on a cake, dye, ink or wax on a sign, and the sign's own editor; so is a
  * brush on a glued suspicious block, which takes it apart.
  *
+ * <p>What a glued display block shows is closed the same way, as taking it is taking the block apart:
+ * a lectern's book, a chiseled bookshelf's books, a jukebox's disc, a flower pot's plant, a cake's last
+ * slice and a candle cake's candle. Putting things in, reading, a slice of cake, stay open; so do
+ * chests and every other container, which glue does not lock.
+ *
  * <p>A glued mob is the same: nobody else's {@code #kragle:refused_on_glued_mobs} item, a lead, a name
  * tag, a bucket, shears or dye, works on it.
  */

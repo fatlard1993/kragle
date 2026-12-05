@@ -27,7 +27,14 @@ import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.inventory.LecternMenu;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CakeBlock;
+import net.minecraft.world.level.block.JukeboxBlock;
+import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity;
+import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
@@ -112,8 +119,49 @@ public final class GluedTools implements FabricClientGameTest {
 				check(UseEntityCallback.EVENT.invoker().interact(owner, level, InteractionHand.MAIN_HAND, cow, null) == InteractionResult.PASS,
 					"the owner's name tag was refused on their own glued cow");
 				cow.discard();
+				// What is in a glued display block stays in it; using one stays open.
+				BlockPos hanging = a.offset(0, 0, 2), lectern = a.offset(1, 0, 2), shelf = a.offset(2, 0, 2), jukebox = a.offset(3, 0, 2),
+					pot = a.offset(4, 0, 2), slice = a.offset(5, 0, 2), candleCake = a.offset(6, 0, 2);
+				level.setBlockAndUpdate(hanging.above(), Blocks.STONE.defaultBlockState());
+				level.setBlockAndUpdate(hanging, Blocks.OAK_HANGING_SIGN.defaultBlockState());
+				level.setBlockAndUpdate(lectern, Blocks.LECTERN.defaultBlockState());
+				level.setBlockAndUpdate(shelf, Blocks.CHISELED_BOOKSHELF.defaultBlockState());
+				level.setBlockAndUpdate(jukebox, Blocks.JUKEBOX.defaultBlockState());
+				level.setBlockAndUpdate(pot, Blocks.POTTED_POPPY.defaultBlockState());
+				level.setBlockAndUpdate(slice, Blocks.CAKE.defaultBlockState().setValue(CakeBlock.BITES, CakeBlock.MAX_BITES));
+				level.setBlockAndUpdate(candleCake, Blocks.CANDLE_CAKE.defaultBlockState());
+				for (BlockPos p : new BlockPos[] {hanging, lectern, shelf, jukebox, pot, slice, candleCake}) marks.glue(p, mine);
+				LecternBlock.tryPlaceBook(owner, level, lectern, level.getBlockState(lectern), new ItemStack(Items.WRITABLE_BOOK));
+				ChiseledBookShelfBlockEntity books = (ChiseledBookShelfBlockEntity) level.getBlockEntity(shelf);
+				for (int i = 0; i < 6; i++) books.setItem(i, new ItemStack(Items.BOOK));
+				((JukeboxBlockEntity) level.getBlockEntity(jukebox)).setSongItemWithoutPlaying(new ItemStack(Items.MUSIC_DISC_CAT));
+				level.setBlockAndUpdate(jukebox, level.getBlockState(jukebox).setValue(JukeboxBlock.HAS_RECORD, true));
+				mallory.getFoodData().setFoodLevel(2);
+
+				use(mallory, level, hanging, Items.DYE.red());
+				check(((SignBlockEntity) level.getBlockEntity(hanging)).getText(SignTextSlot.FRONT).getColor() != DyeColor.RED, "a stranger dyed a glued hanging sign");
+				LecternBlockEntity stand = (LecternBlockEntity) level.getBlockEntity(lectern);
+				check(stand.hasBook(), "no book went on the lectern: the test cannot tell");
+				stand.createMenu(0, mallory.getInventory(), mallory).clickMenuButton(mallory, LecternMenu.BUTTON_TAKE_BOOK);
+				check(stand.hasBook(), "a stranger took the book off a glued lectern");
+				mallory.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+				mallory.gameMode.useItemOn(mallory, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+					new BlockHitResult(new Vec3(shelf.getX() + 0.5, shelf.getY() + 0.75, shelf.getZ()), Direction.NORTH, shelf, false));
+				int shelved = 0;
+				for (int i = 0; i < 6; i++) if (!books.getItem(i).isEmpty()) shelved++;
+				check(shelved == 6, "a stranger took a book out of a glued chiseled bookshelf");
+				use(mallory, level, jukebox, Items.AIR);
+				check(!((JukeboxBlockEntity) level.getBlockEntity(jukebox)).getTheItem().isEmpty(), "a stranger took the disc out of a glued jukebox");
+				use(mallory, level, pot, Items.AIR);
+				check(level.getBlockState(pot).is(Blocks.POTTED_POPPY), "a stranger took the plant out of a glued flower pot");
+				use(mallory, level, slice, Items.AIR);
+				check(level.getBlockState(slice).is(Blocks.CAKE), "a stranger ate the last slice of a glued cake");
+				use(mallory, level, candleCake, Items.AIR);
+				check(level.getBlockState(candleCake).is(Blocks.CANDLE_CAKE), "a stranger ate into a glued candle cake and took its candle");
+
 				owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-				return "a stranger's axe, hoe, shovel, shears, candle, dye, sign editor, brush and name tag did nothing to glue; the owner's axe and editor worked";
+				return "a stranger's hanging-sign dye did nothing, and nothing came out of a glued lectern, bookshelf, jukebox, pot or cake; "
+					+ "a stranger's axe, hoe, shovel, shears, candle, dye, sign editor, brush and name tag did nothing to glue; the owner's axe and editor worked";
 			});
 			System.out.println("[kragle test] " + result);
 		});
