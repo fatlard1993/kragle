@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -25,8 +26,9 @@ import net.minecraft.sounds.SoundSource;
  * <p>Nor does anybody else build onto glue: no block goes down in a glued place, or against a glued
  * block, but by the glue's owners and operators. A wall of somebody else's built flush against a
  * glued door, or a chest dropped in a glued area that its own placer could then never take back, is
- * the glue being used against its owner. A bucket of water or lava is put down by the same rule, and
- * one is not filled from a glued place either.
+ * the glue being used against its owner. What an owner builds onto their own glue takes it instead.
+ * A bucket of water or lava is put down by the same rule, and one is not filled from a glued place
+ * either.
  *
  * <p>Water and lava are the way round all of that, so neither flows into glue from outside it, and
  * fire, lava's other way in, burns no glued block.
@@ -77,6 +79,32 @@ public final class KragleGuard {
 		// The client put the block down already and spent the item; show it neither happened.
 		placer.containerMenu.sendAllDataToRemote();
 		return true;
+	}
+
+	/**
+	 * A block a player just put down against glue they may touch is glued with it, so building onto a
+	 * glued house adds to what is glued. The face it was put against is asked first; inside an area the
+	 * area already holds it.
+	 */
+	public static void inherit(BlockPlaceContext context) {
+		if (!(context.getLevel() instanceof ServerLevel level) || !(context.getPlayer() instanceof ServerPlayer placer)) return;
+		KragleMarks marks = KragleMarks.get(level);
+		if (marks.count() == 0) return;
+		BlockPos pos = context.getClickedPos();
+		if (marks.isGlued(pos) || level.getBlockState(pos).isAir()) return;
+		Glue glue = touchable(level, marks, placer, pos.relative(context.getClickedFace().getOpposite()));
+		for (Direction side : Direction.values()) {
+			if (glue != null) break;
+			glue = touchable(level, marks, placer, pos.relative(side));
+		}
+		if (glue == null) return;
+		marks.glue(pos, glue);
+		level.sendParticles(ParticleTypes.WHITE_SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0.005);
+	}
+
+	private static Glue touchable(ServerLevel level, KragleMarks marks, ServerPlayer player, BlockPos pos) {
+		Glue glue = marks.ownerOf(pos);
+		return glue != null && Kragle.mayTouch(level, player, pos) ? glue : null;
 	}
 
 	/** Whether filling a bucket here would take water or lava out of a glued place its filler may not touch. */

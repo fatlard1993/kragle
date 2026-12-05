@@ -25,8 +25,9 @@ import net.minecraft.world.phys.BlockHitResult;
  * either. Sneak and right-click one you glued and the glue comes off. Any block at all, which
  * is the point - a chest, a spawner, one block of somebody's roof.
  *
- * <p>A bottle does one block. That is the whole of what keeps it in proportion: this is not a
- * thing to be crafted and sprayed over a base, it is a thing somebody is handed a few of.
+ * <p>A bottle does one block, and is not crafted: it is a thing somebody is handed a few of. What its
+ * owner builds onto that block is glued with it ({@link KragleGuard#inherit}), so one bottle can come
+ * to hold a whole build, but only by its owners' own building.
  */
 public final class Kragle {
 	private Kragle() {}

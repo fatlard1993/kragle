@@ -17,6 +17,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
@@ -26,9 +27,11 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /**
- * Glue against the world: a stranger's piston and dispenser do nothing
+ * Glue against the world: blocks built onto glue take it, a stranger's piston and dispenser do nothing
  * to an area while its owner's piston works inside it, a stranger's arrow and flint and steel leave
  * glued blocks be, glued farmland is not trampled, and sand does not land in a glued place.
  */
@@ -82,6 +85,20 @@ public final class GluedWorld implements FabricClientGameTest {
 				marks.glueArea(new justfatlard.kragle.Box(a.getX() + 4, a.getY(), a.getZ(), a.getX() + 7, a.getY() + 3, a.getZ() + 3), mine);
 				FakePlayer mallory = FakePlayer.get(level, new GameProfile(UUID.fromString("0f0f0f0f-0000-4000-8000-00000000c0de"), "Mallory"));
 
+				// Built onto glue, a block takes it; built onto that, so does the next.
+				BlockPos base = a.offset(1, 0, 6);
+				level.setBlockAndUpdate(base, Blocks.STONE.defaultBlockState());
+				marks.glue(base, mine);
+				owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Blocks.COBBLESTONE, 2));
+				owner.gameMode.useItemOn(owner, level, owner.getMainHandItem(), InteractionHand.MAIN_HAND,
+					new BlockHitResult(Vec3.atCenterOf(base), Direction.UP, base, false));
+				owner.gameMode.useItemOn(owner, level, owner.getMainHandItem(), InteractionHand.MAIN_HAND,
+					new BlockHitResult(Vec3.atCenterOf(base.above()), Direction.UP, base.above(), false));
+				check(level.getBlockState(base.above(2)).is(Blocks.COBBLESTONE), "the owner could not build onto their glue: the test cannot tell");
+				Glue took = marks.ownerOf(base.above()), next = marks.ownerOf(base.above(2));
+				check(took != null && took.has(owner.getUUID()), "a block built onto glue did not take it");
+				check(next != null && next.has(owner.getUUID()), "a block built onto inherited glue did not take it");
+
 				// A stranger's piston outside pushes nothing in; the owner's inside the area pushes.
 				level.setBlockAndUpdate(a.offset(3, 0, 1), Blocks.STONE.defaultBlockState());
 				level.setBlockAndUpdate(a.offset(2, 0, 1), Blocks.PISTON.defaultBlockState().setValue(PistonBaseBlock.FACING, Direction.EAST));
@@ -121,7 +138,7 @@ public final class GluedWorld implements FabricClientGameTest {
 					level.setBlockAndUpdate(from, Blocks.SAND.defaultBlockState());
 					FallingBlockEntity.fall(level, from, level.getBlockState(from));
 				}
-				return "a stranger's arrow, flint and steel and jump left glued blocks be";
+				return "blocks built onto glue took it, two deep; a stranger's arrow, flint and steel and jump left glued blocks be";
 			});
 			System.out.println("[kragle test] " + first);
 			session.waitTicks(60);
