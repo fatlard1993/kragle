@@ -4,6 +4,9 @@
     "Sneak and use it again on something you glued and the glue comes off."
   ],
   "versions": {
+    "1.2.1": [
+      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+    ],
     "1.2.0": [
       "/kragle glues a whole area for the players an operator names, any of whom may break blocks in it and hurt its mobs, and a Kragle the size of the area falls out of the sky and splashes over it. /unkragle takes the glue off an area, and /kragle list says which are glued.",
       "Item frames and paintings in a glued area are glued with it: nobody else takes one down, empties or fills a frame, or turns its item, and no blast or piston moves one.",
