@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Gluemaster", "disguise": "minecraft:slime" },
     "name": "Kragle",
     "icon": "kragle:kragle",
     "about": [
