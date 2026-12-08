@@ -4,6 +4,9 @@
     "Sneak and use it again on something you glued and the glue comes off."
   ],
   "versions": {
+    "1.2.3": [
+      "The kragle is in the Tools and Utilities tab after the lead, in place of a tab of its own."
+    ],
     "1.2.2": [
       "The demo's guide is Gluemaster as a slime, where npcd is installed."
     ],
