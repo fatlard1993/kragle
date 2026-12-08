@@ -5,16 +5,15 @@ import justfatlard.pandorical.api.PandoricalApi;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,7 +26,7 @@ import org.slf4j.LoggerFactory;
  *
  * <p>There is no recipe, and there is not going to be one. A block nobody can break is not a
  * thing to be farmed; it is a thing an operator hands somebody, one bottle at a time, for a
- * reason. It sits in a creative tab and comes out of {@code /give}, and that is the whole supply.
+ * reason. It sits in the Tools and Utilities tab beside the lead and comes out of {@code /give}, and that is the whole supply.
  *
  * <p>Server-side, through Pandorical: a vanilla client sees the bottle and the blocks it will
  * not break, and needs nothing installed to see either.
@@ -66,14 +65,9 @@ public class Main implements ModInitializer {
 
 		Registry.register(BuiltInRegistries.ITEM, KRAGLE_ID, KRAGLE);
 
-		ResourceKey<CreativeModeTab> tabKey = ResourceKey.create(
-			Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, "kragle"));
-		CreativeModeTab tab = FabricCreativeModeTab.builder()
-			.title(Component.translatable("itemGroup.kragle"))
-			.icon(() -> new ItemStack(KRAGLE))
-			.displayItems((context, entries) -> entries.accept(new ItemStack(KRAGLE)))
-			.build();
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tabKey, tab);
+		// With the brush, name tag and lead, the things a hand takes to a block or a mob
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+			.register(output -> output.insertAfter(Items.LEAD, KRAGLE));
 
 		Kragle.register();
 		KragleGuard.register();

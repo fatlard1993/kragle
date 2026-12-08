@@ -10,7 +10,7 @@ Any block at all: a chest, a spawner, one block of somebody's roof, the bell in 
 
 ## No Recipe
 
-There is not going to be one. A block nobody can break is not a thing to be farmed. It lives in a creative tab and comes out of `/give`, and that is the whole supply — an operator hands somebody a bottle for a reason.
+There is not going to be one. A block nobody can break is not a thing to be farmed. It sits in the Tools and Utilities tab beside the lead and comes out of `/give`, and that is the whole supply — an operator hands somebody a bottle for a reason.
 
 A bottle does one block or one mob. A block its owner builds onto a glued one is glued with it, though, so a glued house stays glued as it grows: one bottle on a foundation block can end up holding a whole build. Nobody but the owners and operators can build against glue at all, so nobody else can spread it. They stack like anything else — to 64, or as far as [stackz](https://github.com/fatlard1993/stackz) takes a stack where it is installed.
 
