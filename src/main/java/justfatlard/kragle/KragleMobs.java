@@ -87,7 +87,7 @@ public final class KragleMobs {
 		}
 		glue(mob, Glue.of(user.getUUID(), user.getName().getString()));
 		if (!user.getAbilities().instabuild) held.shrink(1);
-		level.playSound(null, mob.blockPosition(), SoundEvents.HONEY_BLOCK_PLACE, SoundSource.NEUTRAL, 0.8F, 1.4F);
+		level.playSound(null, mob.blockPosition(), SoundEvents.HONEY_BLOCK.placeSound().orElseThrow().value(), SoundSource.NEUTRAL, 0.8F, 1.4F);
 		level.sendParticles(ParticleTypes.WHITE_SMOKE, mob.getX(), mob.getY(0.5), mob.getZ(), 12,
 			mob.getBbWidth() * 0.4, mob.getBbHeight() * 0.4, mob.getBbWidth() * 0.4, 0.01);
 		user.sendSystemMessage(Component.translatable("kragle.glued", mob.getName()).withStyle(ChatFormatting.WHITE), true);
@@ -102,7 +102,7 @@ public final class KragleMobs {
 			return InteractionResult.SUCCESS;
 		}
 		mob.removeAttached(GLUED);
-		level.playSound(null, mob.blockPosition(), SoundEvents.HONEY_BLOCK_BREAK, SoundSource.NEUTRAL, 0.8F, 1.0F);
+		level.playSound(null, mob.blockPosition(), SoundEvents.HONEY_BLOCK.breakSound().orElseThrow().value(), SoundSource.NEUTRAL, 0.8F, 1.0F);
 		user.sendSystemMessage(Component.translatable("kragle.unglued").withStyle(ChatFormatting.GRAY), true);
 		return InteractionResult.SUCCESS;
 	}

@@ -18,6 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
+import net.minecraft.commands.CommandPermissionLevels;
 /**
  * Putting the glue on, and taking it off again.
  *
@@ -34,7 +35,7 @@ public final class Kragle {
 
 	/** Ops can unglue anything; it is the only way back from a player who left. */
 	public static boolean isOperator(ServerPlayer player) {
-		return Commands.LEVEL_GAMEMASTERS.check(player.createCommandSourceStack().permissions());
+		return CommandPermissionLevels.LEVEL_GAMEMASTERS.check(player.createCommandSourceStack().permissions());
 	}
 
 	/** Whether this player may break, move or unglue this block. */
@@ -76,7 +77,7 @@ public final class Kragle {
 		// Spent, unless the spending is somebody's creative inventory. One bottle, one block.
 		if (!user.getAbilities().instabuild) held.shrink(1);
 
-		server.playSound(null, pos, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.BLOCKS, 0.8F, 1.4F);
+		server.playSound(null, pos, SoundEvents.HONEY_BLOCK.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 1.4F);
 		splat(server, pos);
 		user.sendSystemMessage(Component.translatable("kragle.glued",
 			state.getBlock().getName()).withStyle(ChatFormatting.WHITE), true);
@@ -99,7 +100,7 @@ public final class Kragle {
 				.withStyle(ChatFormatting.GRAY), true);
 			return InteractionResult.SUCCESS;
 		}
-		level.playSound(null, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
+		level.playSound(null, pos, SoundEvents.HONEY_BLOCK.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 1.0F);
 		user.sendSystemMessage(Component.translatable("kragle.unglued")
 			.withStyle(ChatFormatting.GRAY), true);
 		return InteractionResult.SUCCESS;

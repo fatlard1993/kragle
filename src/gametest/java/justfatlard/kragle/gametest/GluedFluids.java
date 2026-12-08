@@ -68,10 +68,10 @@ public final class GluedFluids implements FabricClientGameTest {
 				ServerLevel level = server.overworld();
 				BlockPos a = at[0];
 				KragleMarks marks = KragleMarks.get(level);
-				check(level.getFluidState(a.offset(3, 0, 1)).is(Fluids.FLOWING_WATER), "the water outside never flowed: the test cannot tell");
+				check(flowingWater(level.getFluidState(a.offset(3, 0, 1))), "the water outside never flowed: the test cannot tell");
 				check(level.getFluidState(a.offset(4, 0, 1)).isEmpty() && level.getBlockState(a.offset(4, 0, 1)).is(Blocks.TORCH),
 					"water from outside flowed into the glued area and washed out its torch");
-				check(level.getFluidState(a.offset(9, 0, 1)).is(Fluids.FLOWING_WATER), "water an owner poured inside the area did not flow in it");
+				check(flowingWater(level.getFluidState(a.offset(9, 0, 1))), "water an owner poured inside the area did not flow in it");
 
 				FakePlayer mallory = FakePlayer.get(level, new GameProfile(UUID.fromString("0f0f0f0f-0000-4000-8000-00000000c0de"), "Mallory"));
 				BucketItem water = (BucketItem) Items.WATER_BUCKET;
@@ -113,5 +113,10 @@ public final class GluedFluids implements FabricClientGameTest {
 
 	private static void check(boolean holds, String otherwise) {
 		if (!holds) throw new AssertionError(otherwise);
+	}
+
+	/** 26.4 has one water fluid: flowing is water that is not a source. */
+	private static boolean flowingWater(net.minecraft.world.level.material.FluidState state) {
+		return state.is(Fluids.WATER) && !state.isSource();
 	}
 }

@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
@@ -15,7 +15,8 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.commands.arguments.coordinates.ColumnPosArgument;
 import net.minecraft.network.chat.Component;
@@ -26,6 +27,7 @@ import net.minecraft.server.players.NameAndId;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 
+import net.minecraft.commands.CommandPermissionLevels;
 /**
  * {@code /kragle} glues an area whole, for the players it names; {@code /unkragle} takes the glue off
  * one. Operators only: a bottle is one block, and this is every block there is in a box.
@@ -51,31 +53,31 @@ final class KragleCommands {
 		Component.literal("Nobody called " + name + " has been on this server"));
 
 	/** Names of players online, offered for the word being typed. */
-	private static final SuggestionProvider<CommandSourceStack> PLAYERS = (context, builder) -> {
+	private static final SuggestionProvider<CommandSourceStack> PLAYERS = SuggestionProviders.serverOnly((server, context, builder) -> {
 		String typed = builder.getRemaining();
 		int cut = Math.max(typed.lastIndexOf(' '), typed.lastIndexOf(',')) + 1;
 		var word = builder.createOffset(builder.getStart() + cut);
-		return SharedSuggestionProvider.suggest(context.getSource().getOnlinePlayerNames(), word);
-	};
+		return SuggestionContext.suggest(server.getPlayerNames(), word);
+	});
 
 	static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("kragle")
-			.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.then(Commands.literal("list").executes(context -> list(context.getSource())))
 			.then(Commands.literal("columns")
 				.then(Commands.argument("from", ColumnPosArgument.columnPos())
 					.then(Commands.argument("to", ColumnPosArgument.columnPos())
 						.executes(context -> glue(context, columns(context), ""))
-						.then(Commands.argument("owners", StringArgumentType.greedyString()).suggests(PLAYERS)
-							.executes(context -> glue(context, columns(context), StringArgumentType.getString(context, "owners")))))))
+						.then(Commands.argument("owners", StringArgument.greedyString()).suggests(PLAYERS)
+							.executes(context -> glue(context, columns(context), StringArgument.getString(context, "owners")))))))
 			.then(Commands.argument("from", BlockPosArgument.blockPos())
 				.then(Commands.argument("to", BlockPosArgument.blockPos())
 					.executes(context -> glue(context, blocks(context), ""))
-					.then(Commands.argument("owners", StringArgumentType.greedyString()).suggests(PLAYERS)
-						.executes(context -> glue(context, blocks(context), StringArgumentType.getString(context, "owners")))))));
+					.then(Commands.argument("owners", StringArgument.greedyString()).suggests(PLAYERS)
+						.executes(context -> glue(context, blocks(context), StringArgument.getString(context, "owners")))))));
 
 		dispatcher.register(Commands.literal("unkragle")
-			.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.then(Commands.literal("columns")
 				.then(Commands.argument("from", ColumnPosArgument.columnPos())
 					.then(Commands.argument("to", ColumnPosArgument.columnPos())

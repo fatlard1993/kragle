@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import net.minecraft.world.item.Items;
 /**
  * The show for {@code /kragle}: a Kragle the size of the area falls out of the sky, neck first, bursts
  * where it lands, and the glue washes out across the area in a ring. {@code /unkragle} gets a quieter
@@ -98,7 +99,7 @@ final class Bottle {
 
 		double ground = surface(level, box, bx, bz);
 		// Bigger than the area is wide, so it reads as giant from anywhere it can be seen.
-		double scale = Mth.clamp((Math.max(box.maxX() - box.minX(), box.maxZ() - box.minZ()) + 1) * 3, 16, 128);
+		double scale = Math.clamp((Math.max(box.maxX() - box.minX(), box.maxZ() - box.minZ()) + 1) * 3, 16, 128);
 
 		Display.ItemDisplay bottle = new Display.ItemDisplay(EntityTypes.ITEM_DISPLAY, level);
 		bottle.setPos(x, ground + DROP_HEIGHT + scale * DRAWN, z);
@@ -127,7 +128,7 @@ final class Bottle {
 		for (Spot spot : splash.spots()) {
 			level.sendParticles(ParticleTypes.WHITE_SMOKE, true, true, spot.x(), spot.y() + 0.2, spot.z(), 4, spread, 0.1, spread, 0.04);
 		}
-		level.playSound(null, x, surface(level, box, Mth.floor(x), Mth.floor(z)), z, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 3F, 0.6F);
+		level.playSound(null, x, surface(level, box, Mth.floor(x), Mth.floor(z)), z, SoundEvents.HONEY_BLOCK.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 3F, 0.6F);
 	}
 
 	private static void tick(ServerLevel level) {
@@ -154,9 +155,9 @@ final class Bottle {
 	private static void burst(Drop drop) {
 		ServerLevel level = drop.level;
 		double y = drop.ground;
-		level.playSound(null, drop.x, y, drop.z, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 6F, 0.5F);
+		level.playSound(null, drop.x, y, drop.z, SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 6F, 0.5F);
 		level.playSound(null, drop.x, y, drop.z, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 3F, 1.4F);
-		level.playSound(null, drop.x, y, drop.z, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.BLOCKS, 6F, 0.5F);
+		level.playSound(null, drop.x, y, drop.z, SoundEvents.HONEY_BLOCK.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 6F, 0.5F);
 		double spread = drop.scale * DRAWN / 2;
 		level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, true, true, drop.x, y + 1, drop.z, 1, 0, 0, 0, 0);
 		level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Main.KRAGLE), true, true,
@@ -167,7 +168,7 @@ final class Bottle {
 	/** The glue washing out from where it landed, one ring a tick, to the edges of the area. */
 	private static void ripple(Drop drop, int tick) {
 		double from = drop.reach * (tick - 1) / RIPPLE_TICKS, to = drop.reach * tick / RIPPLE_TICKS;
-		ParticleOptions glob = ParticleTypes.ITEM_SNOWBALL;
+		ParticleOptions glob = new ItemParticleOption(ParticleTypes.ITEM, Items.SNOWBALL);
 		double spread = drop.splash.step() * 0.4;
 		for (Spot spot : drop.splash.spots()) {
 			if (spot.distance() < from) continue;
@@ -176,7 +177,7 @@ final class Bottle {
 			drop.level.sendParticles(ParticleTypes.WHITE_SMOKE, true, true, spot.x(), spot.y() + 0.1, spot.z(), 2, spread, 0.05, spread, 0.01);
 		}
 		if (tick % 4 == 0) {
-			drop.level.playSound(null, drop.x, drop.ground, drop.z, SoundEvents.SLIME_BLOCK_FALL, SoundSource.BLOCKS, 2F, 0.7F + tick * 0.03F);
+			drop.level.playSound(null, drop.x, drop.ground, drop.z, SoundEvents.SLIME_BLOCK.fallSound().orElseThrow().value(), SoundSource.BLOCKS, 2F, 0.7F + tick * 0.03F);
 		}
 	}
 
@@ -198,7 +199,7 @@ final class Bottle {
 
 	/** The top of the ground in this column, kept inside the box: a box underground splashes on its own top. */
 	private static int surface(ServerLevel level, Box box, int x, int z) {
-		return Mth.clamp(level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), box.minY(), box.maxY() + 1);
+		return Math.clamp(level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), box.minY(), box.maxY() + 1);
 	}
 
 	/** For the gametest: bottles still falling or splashing. */
