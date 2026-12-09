@@ -31,6 +31,8 @@
     "TurtleEggMixin",
     "FrogspawnMixin",
     "PowderSnowMixin",
+    "BrittleIceMixin",
+    "CrackingIceMixin",
     "ToolUseMixin",
     "RemakeBlockMixin",
     "SignEditMixin",
