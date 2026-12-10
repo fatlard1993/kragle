@@ -8,6 +8,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -32,6 +34,19 @@ import net.minecraft.commands.CommandPermissionLevels;
  */
 public final class Kragle {
 	private Kragle() {}
+
+	/**
+	 * Glue holding fast against a hand it does not answer to: honey's tack and a locked latch's
+	 * rattle, composed on a Pandorical client (assets/kragle/composed/held.json). A shulker box
+	 * shutting, which this used to borrow, says somebody closed one.
+	 */
+	public static final SoundEvent HELD = composed("held");
+	/** The giant bottle hitting the ground: a heavy, wet slam rather than an explosion that never happened. */
+	static final SoundEvent SLAM = composed("slam");
+
+	private static SoundEvent composed(String name) {
+		return SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Main.MOD_ID, name));
+	}
 
 	/** Ops can unglue anything; it is the only way back from a player who left. */
 	public static boolean isOperator(ServerPlayer player) {

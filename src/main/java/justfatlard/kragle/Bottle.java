@@ -156,7 +156,7 @@ final class Bottle {
 		ServerLevel level = drop.level;
 		double y = drop.ground;
 		level.playSound(null, drop.x, y, drop.z, SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 6F, 0.5F);
-		level.playSound(null, drop.x, y, drop.z, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 3F, 1.4F);
+		level.playSound(null, drop.x, y, drop.z, Kragle.SLAM, SoundSource.BLOCKS, 3F, 1F);
 		level.playSound(null, drop.x, y, drop.z, SoundEvents.HONEY_BLOCK.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 6F, 0.5F);
 		double spread = drop.scale * DRAWN / 2;
 		level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, true, true, drop.x, y + 1, drop.z, 1, 0, 0, 0, 0);

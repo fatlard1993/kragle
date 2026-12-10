@@ -8,7 +8,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
@@ -74,7 +73,7 @@ public final class KragleTools {
 
 	private static void refuse(ServerPlayer player, Glue glue, BlockPos pos) {
 		player.sendSystemMessage(Component.translatable("kragle.refused", glue.names()).withStyle(ChatFormatting.RED), true);
-		player.level().playSound(null, pos, SoundEvents.SHULKER_BOX_CLOSE, SoundSource.BLOCKS, 0.5F, 1.6F);
+		player.level().playSound(null, pos, Kragle.HELD, SoundSource.BLOCKS, 1.0F, 1.0F);
 		// The client may have shown the item used already: a stripped log, a spent bone meal.
 		player.containerMenu.sendAllDataToRemote();
 	}

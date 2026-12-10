@@ -11,7 +11,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
 /**
@@ -46,7 +45,7 @@ public final class KragleGuard {
 
 			breaker.sendSystemMessage(Component.translatable("kragle.refused", owner.names())
 				.withStyle(ChatFormatting.RED), true);
-			server.playSound(null, pos, SoundEvents.SHULKER_BOX_CLOSE, SoundSource.BLOCKS, 0.5F, 1.6F);
+			server.playSound(null, pos, Kragle.HELD, SoundSource.BLOCKS, 1.0F, 1.0F);
 			return false;
 		});
 

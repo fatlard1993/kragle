@@ -73,7 +73,7 @@ public final class KragleMobs {
 		if (source.getEntity() instanceof ServerPlayer player) {
 			if (owner.has(player.getUUID()) || Kragle.isOperator(player)) return true;
 			player.sendSystemMessage(Component.translatable("kragle.refused", owner.names()).withStyle(ChatFormatting.RED), true);
-			mob.level().playSound(null, mob.blockPosition(), SoundEvents.SHULKER_BOX_CLOSE, SoundSource.NEUTRAL, 0.5F, 1.6F);
+			mob.level().playSound(null, mob.blockPosition(), Kragle.HELD, SoundSource.NEUTRAL, 1.0F, 1.0F);
 		}
 		return false;
 	}

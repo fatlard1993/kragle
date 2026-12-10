@@ -7,5 +7,7 @@
   "kragle.not_yours": "%s glued this one; only they or an operator can take it off",
   "kragle.refused": "Kragled by %s",
   "kragle.in_area": "This is part of a kragled area; an operator's /unkragle takes it off",
-  "kragle.no_building": "Kragled by %s; only they or an operator can build here"
+  "kragle.no_building": "Kragled by %s; only they or an operator can build here",
+  "subtitles.kragle.slam": "Giant glue bottle slams down",
+  "subtitles.kragle.held": "Glue holds fast"
 }

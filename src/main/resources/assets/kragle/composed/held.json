@@ -1,0 +1,10 @@
+{
+  "sound": "minecraft:block.honey_block.hit",
+  "volume": 0.7,
+  "pitch": 1.2,
+  "layers": [
+    { "sound": "minecraft:block.honey_block.hit" },
+    { "sound": "minecraft:block.chest.locked", "volume": 0.5, "pitch": 1.4, "delay": 1 }
+  ],
+  "subtitle": "subtitles.kragle.held"
+}

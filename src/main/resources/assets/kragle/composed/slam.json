@@ -1,0 +1,18 @@
+{
+  "sound": "minecraft:block.heavy_core.place",
+  "volume": 1.0,
+  "pitch": [0.5, 0.56],
+  "release": 0.8,
+  "treble": 0.3,
+  "layers": [
+    { "sound": "minecraft:block.heavy_core.place" },
+    { "sound": "minecraft:block.deepslate.fall", "volume": 0.9, "pitch": 0.6, "treble": 0.15 },
+    { "sound": "minecraft:block.honey_block.fall", "volume": 1.0, "pitch": 0.5, "delay": 1 },
+    { "sound": "minecraft:block.mud.fall", "volume": 0.8, "pitch": 0.7, "delay": 2 }
+  ],
+  "pattern": [
+    { "delay": 0 },
+    { "delay": 5, "pitch": 0.9, "volume": 0.35 }
+  ],
+  "subtitle": "subtitles.kragle.slam"
+}

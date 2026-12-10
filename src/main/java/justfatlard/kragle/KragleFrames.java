@@ -5,7 +5,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
@@ -53,7 +52,7 @@ public final class KragleFrames {
 		Glue glue = KragleMarks.get(level).ownerOf(hung.getPos());
 		if (glue == null || glue.has(player.getUUID()) || Kragle.isOperator(player)) return false;
 		player.sendSystemMessage(Component.translatable("kragle.refused", glue.names()).withStyle(ChatFormatting.RED), true);
-		level.playSound(null, hung.getPos(), SoundEvents.SHULKER_BOX_CLOSE, SoundSource.BLOCKS, 0.5F, 1.6F);
+		level.playSound(null, hung.getPos(), Kragle.HELD, SoundSource.BLOCKS, 1.0F, 1.0F);
 		return true;
 	}
 }
