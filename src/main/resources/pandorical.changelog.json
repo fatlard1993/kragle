@@ -4,6 +4,9 @@
     "Sneak and use it again on something you glued and the glue comes off."
   ],
   "versions": {
+    "1.2.6": [
+      "The giant bottle lands with a heavy wet slam in place of an explosion, and glue holding fast sounds of honey and a locked latch in place of a shulker box shutting, for a Pandorical player."
+    ],
     "1.2.5": [
       "Glued brittle ice no longer cracks and breaks under anyone else's feet or a mob's, or when the ice beside it gives way."
     ],
