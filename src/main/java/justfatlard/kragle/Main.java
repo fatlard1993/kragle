@@ -47,6 +47,8 @@ public class Main implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		justfatlard.pandorical.api.PandoricalApi.commandHelp().describe("/kragle", "Glue an area so nobody but the players named can take it apart");
+		justfatlard.pandorical.api.PandoricalApi.commandHelp().describe("/unkragle", "Unglue an area");
 		// A glued block is not in a blast: a property of one block in one place, which no blast resistance can say.
 		// A Pandorical from before the blast hook has no such call, and is left to run without it.
 		try {
