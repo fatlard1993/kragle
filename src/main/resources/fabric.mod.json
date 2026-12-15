@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/kragle"
+    "sources": "https://github.com/fatlard1993/kragle",
+    "issues": "https://github.com/fatlard1993/kragle/issues"
   },
   "license": "MIT",
   "icon": "assets/kragle/icon.png",
