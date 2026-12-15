@@ -38,7 +38,7 @@ Nor does anything that answers to nobody take glue apart. Endermen leave glued b
 
 A piston or a dispenser works on glue only when it is glued the same. An owner's piston door inside their area still opens, but a stranger's piston outside it moves nothing in or out, and a stranger's dispenser facing it does nothing at all. Villagers still harvest and replant glued crops, since that is a farm working, and glue holds a block in place rather than as it is, so a bee can still grow a glued crop and a fox can still eat berries off a glued bush.
 
-Nor do anybody else's tools change it. An axe does not strip a glued log, a hoe does not till glued grass, and shears do not carve a glued pumpkin. Bone meal, honeycomb, flint and steel, a brush on suspicious sand and a spawn egg on a spawner do nothing either, nor does a candle on a cake or dye, ink or wax on a sign, and nobody else opens a glued sign to rewrite it. Using a glued block stays open to anyone: a chest or barrel, a cauldron, a composter, a sign's click, reading the book on a lectern, a slice of cake, a disc put in a jukebox or a plant put in an empty pot. What a glued display block shows is the exception, since taking it is taking the block apart: nobody else takes the book off a lectern, a book out of a chiseled bookshelf, a disc out of a jukebox or a plant out of a pot, eats the last slice of a cake or the candle off one. So do the few items that leave a block as it was, such as a lead on a fence, a minecart on a rail or an eye of ender in a portal frame; an operator can add to that list with the `kragle:works_on_glue` item tag.
+Nor do anybody else's tools change it. An axe does not strip a glued log, a hoe does not till glued grass, and shears do not carve a glued pumpkin. Bone meal, honeycomb, flint and steel, a brush on suspicious sand and a spawn egg on a spawner do nothing either, nor does a candle on a cake or dye, ink or wax on a sign, and nobody else opens a glued sign to rewrite it. Using a glued block stays open to anyone: a chest or barrel, a cauldron, a composter, a sign's click, reading the book on a lectern, a slice of cake, a disc put in a jukebox or a plant put in an empty pot. What a glued display block shows is the exception, since taking it is taking the block apart: nobody else takes the book off a lectern, a book out of a chiseled bookshelf, a disc out of a jukebox or a plant out of a pot, eats the last slice of a cake or the candle off one. So do the few items that leave a block as it was, such as a lead on a fence, a minecart on a rail or an eye of ender in a portal frame.
 
 ## Mobs
 
@@ -74,6 +74,10 @@ Operators can glue an area at once, for whoever they name:
 - `/kragle list` says which areas are glued in the dimension you are in, and for whom.
 
 Name any number of players, online or not, as long as they have been on the server; with nobody named, the area is yours.
+
+### Items that work on glue
+
+The few items that leave a block as it was, such as a lead on a fence, are in the `kragle:works_on_glue` item tag; a datapack can add to it.
 
 ### Pandorical
 
