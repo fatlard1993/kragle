@@ -5,6 +5,9 @@
   ],
   "group": "Building",
   "versions": {
+    "1.2.7": [
+      "Its commands say what they are for, on its page in the mod menu."
+    ],
     "1.2.6": [
       "The giant bottle lands with a heavy wet slam in place of an explosion, and glue holding fast sounds of honey and a locked latch in place of a shulker box shutting, for a Pandorical player."
     ],
