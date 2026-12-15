@@ -3,6 +3,7 @@
     "A bottle of glue. Right-click any block with it and that block is yours: nobody else breaks it, and no explosion takes it. A mob glued the same way is hurt by nobody but you.",
     "Sneak and use it again on something you glued and the glue comes off."
   ],
+  "group": "Building",
   "versions": {
     "1.2.6": [
       "The giant bottle lands with a heavy wet slam in place of an explosion, and glue holding fast sounds of honey and a locked latch in place of a shulker box shutting, for a Pandorical player."
@@ -37,10 +38,6 @@
     ],
     "1.1.0": [
       "Glue a mob: right-click it with the Kragle and nothing hurts it but you and operators, not players, mobs, blasts, fire, lava, falls or drowning. It still moves, no longer despawns, and sneak and right-click takes the glue off. The void and /kill still end one."
-    ],
-    "1.0.6": [
-      "Glued blocks are spared from explosions through Pandorical's one blast hook, in place of a patch of its own.",
-      "An older Pandorical no longer keeps this out of a server: glued blocks are spared from explosions once Pandorical has the blast hook, with a warning until then."
     ],
     "1.0.5": [
       "A demo to play in PvP Dimensions' onboarding."
