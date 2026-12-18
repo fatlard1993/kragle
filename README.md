@@ -1,6 +1,6 @@
 # Kragle
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/kragle"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/kragle"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 A bottle of glue. What you put it on, nobody else takes apart.
 
