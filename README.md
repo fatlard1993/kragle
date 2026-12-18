@@ -4,6 +4,8 @@
 
 A bottle of glue. What you put it on, nobody else takes apart.
 
+![A Kragle bottle the size of a house diving neck first out of the sky onto a village cottage, as /kragle glues an area](screenshots/kragled-house.jpg)
+
 ## What it does
 
 Right-click any block with the Kragle and that block is yours. Nobody else can break it, and no explosion takes it either. Sneak and right-click a block you glued and the glue comes off. A mob can be glued too: see [Mobs](#mobs).
