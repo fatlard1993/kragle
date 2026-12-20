@@ -37,3 +37,7 @@ Nor do anybody else's tools change it. An axe does not strip a glued log, a hoe 
 A glued block is taken out of the blast rather than given a blast resistance. Resistance belongs to a kind of block; this belongs to one block in one place, and obsidian-proof cobblestone is not a thing to make every cobblestone.
 
 Everything around it goes as it would have. Only the glued block stays.
+
+## In PvP Dimensions' Guess who
+
+With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, the Kragle can be drawn as a suspect in its **Guess who** game.
