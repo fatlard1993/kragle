@@ -41,6 +41,9 @@
     "LecternTakeMixin",
     "ShelfTakeMixin",
     "ItemShelfTakeMixin",
+    "DragonEggTouchMixin",
+    "GolemStatueMixin",
+    "ArmorStandHurtMixin",
     "JukeboxTakeMixin",
     "FlowerPotTakeMixin",
     "CakeEatMixin"
