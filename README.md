@@ -12,6 +12,8 @@ Right-click any block with the Kragle and that block is yours. Nobody else can b
 
 Any block at all: a chest, a spawner, one block of somebody's roof, the bell in the middle of a village. It does not care what the block is, which is the point.
 
+Glue holds the one block it is on and nothing under it. Something that hangs or stands on another block, such as a bell, a torch or a door, still drops if that block is taken, so glue what it hangs on too, and both halves of a door.
+
 ## What to know first
 
 - **No recipe.** There is not going to be one. It comes out of `/give`: an operator hands somebody a bottle for a reason.
