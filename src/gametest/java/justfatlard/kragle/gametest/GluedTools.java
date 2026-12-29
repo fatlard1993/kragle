@@ -32,11 +32,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
+import net.minecraft.world.level.block.entity.ShelfBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.phys.BlockHitResult;
@@ -150,6 +152,26 @@ public final class GluedTools implements FabricClientGameTest {
 				int shelved = 0;
 				for (int i = 0; i < 6; i++) if (!books.getItem(i).isEmpty()) shelved++;
 				check(shelved == 6, "a stranger took a book out of a glued chiseled bookshelf");
+				// Three shelves in a row, the middle one glued, so a hotbar traded at either end reaches it.
+				BlockPos middle = a.offset(3, 0, 5);
+				for (int x = -1; x <= 1; x++) level.setBlockAndUpdate(middle.offset(x, 0, 0), Blocks.OAK_SHELF.defaultBlockState().setValue(ShelfBlock.FACING, Direction.NORTH));
+				marks.glue(middle, mine);
+				ShelfBlockEntity shown = (ShelfBlockEntity) level.getBlockEntity(middle);
+				shown.setItem(1, new ItemStack(Items.DIAMOND));
+				shelve(mallory, level, middle, Items.AIR);
+				check(shown.getItem(1).is(Items.DIAMOND), "a stranger took an item off a glued shelf");
+				shelve(mallory, level, middle, Items.DIRT);
+				check(shown.getItem(1).is(Items.DIAMOND), "a stranger swapped an item off a glued shelf for dirt");
+				for (int x = -1; x <= 1; x++) level.setBlockAndUpdate(middle.offset(x, -1, 0), Blocks.REDSTONE_BLOCK.defaultBlockState());
+				check(level.getBlockState(middle).getValue(ShelfBlock.POWERED)
+					&& ((ShelfBlock) Blocks.OAK_SHELF).getAllBlocksConnectedTo(level, middle.east()).contains(middle), "the shelves did not join: the test cannot tell");
+				shelve(mallory, level, middle.east(), Items.DIRT);
+				check(shown.getItem(1).is(Items.DIAMOND), "a stranger's hotbar, traded at the shelf beside, emptied a glued shelf");
+				for (int x = -1; x <= 1; x++) level.setBlockAndUpdate(middle.offset(x, -1, 0), Blocks.STONE.defaultBlockState());
+				shelve(owner, level, middle, Items.AIR);
+				check(shown.getItem(1).isEmpty() && owner.getMainHandItem().is(Items.DIAMOND), "the owner could not take an item off their own glued shelf");
+				shelve(mallory, level, middle, Items.DIRT);
+				check(shown.getItem(1).is(Items.DIRT), "a stranger could not set an item in an empty place on a glued shelf");
 				use(mallory, level, jukebox, Items.AIR);
 				check(!((JukeboxBlockEntity) level.getBlockEntity(jukebox)).getTheItem().isEmpty(), "a stranger took the disc out of a glued jukebox");
 				use(mallory, level, pot, Items.AIR);
@@ -160,12 +182,19 @@ public final class GluedTools implements FabricClientGameTest {
 				check(level.getBlockState(candleCake).is(Blocks.CANDLE_CAKE), "a stranger ate into a glued candle cake and took its candle");
 
 				owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-				return "a stranger's hanging-sign dye did nothing, and nothing came out of a glued lectern, bookshelf, jukebox, pot or cake; "
+				return "a stranger's hanging-sign dye did nothing, and nothing came out of a glued lectern, bookshelf, shelf, jukebox, pot or cake; "
 					+ "a stranger's axe, hoe, shovel, shears, candle, dye, sign editor, brush and name tag did nothing to glue; the owner's axe and editor worked";
 			});
 			System.out.println("[kragle test] " + result);
 		});
 		System.out.println("[kragle test] PASSED GluedTools");
+	}
+
+	/** The middle place of a shelf facing north. */
+	private static void shelve(ServerPlayer player, ServerLevel level, BlockPos pos, net.minecraft.world.item.Item item) {
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
+		player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND,
+			new BlockHitResult(new Vec3(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.8), Direction.NORTH, pos, false));
 	}
 
 	private static void use(ServerPlayer player, ServerLevel level, BlockPos pos, net.minecraft.world.item.Item item) {

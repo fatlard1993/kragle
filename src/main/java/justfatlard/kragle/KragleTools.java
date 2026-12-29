@@ -31,7 +31,7 @@ import net.minecraft.world.level.Level;
  * brush on a glued suspicious block, which takes it apart.
  *
  * <p>What a glued display block shows is closed the same way, as taking it is taking the block apart:
- * a lectern's book, a chiseled bookshelf's books, a jukebox's disc, a flower pot's plant, a cake's last
+ * a lectern's book, a chiseled bookshelf's books, a shelf's items, a jukebox's disc, a flower pot's plant, a cake's last
  * slice and a candle cake's candle. Putting things in, reading, a slice of cake, stay open; so do
  * chests and every other container, which glue does not lock.
  *
