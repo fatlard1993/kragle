@@ -1,0 +1,19 @@
+{
+  "values": [
+    { "id": "cobble-band-justfatlard:mixing_desk", "required": false },
+    { "id": "learning-blocks-justfatlard:bin", "required": false },
+    { "id": "learning-blocks-justfatlard:box", "required": false },
+    { "id": "learning-blocks-justfatlard:corn", "required": false },
+    { "id": "learning-blocks-justfatlard:desk", "required": false },
+    { "id": "learning-blocks-justfatlard:fan", "required": false },
+    { "id": "learning-blocks-justfatlard:fork", "required": false },
+    { "id": "learning-blocks-justfatlard:jar", "required": false },
+    { "id": "learning-blocks-justfatlard:letter", "required": false },
+    { "id": "learning-blocks-justfatlard:mop", "required": false },
+    { "id": "learning-blocks-justfatlard:mug", "required": false },
+    { "id": "learning-blocks-justfatlard:number", "required": false },
+    { "id": "learning-blocks-justfatlard:plush", "required": false },
+    { "id": "learning-blocks-justfatlard:toy", "required": false },
+    { "id": "learning-blocks-justfatlard:tub", "required": false }
+  ]
+}

@@ -16,6 +16,7 @@
 			"justfatlard.kragle.gametest.GluedWorld",
 			"justfatlard.kragle.gametest.GluedIce",
 			"justfatlard.kragle.gametest.GluedTools", "justfatlard.kragle.gametest.GluedDisplays",
+			"justfatlard.kragle.gametest.OtherHands",
 			"justfatlard.kragle.gametest.CreativeTabPlacing",
 			"justfatlard.kragle.gametest.Showcase"
 		]

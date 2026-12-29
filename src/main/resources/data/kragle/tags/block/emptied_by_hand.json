@@ -1,0 +1,7 @@
+{
+  "values": [
+    "#minecraft:flower_pots",
+    "minecraft:decorated_pot",
+    { "id": "redstone-photography:camera", "required": false }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "values": [
+    "#minecraft:rails",
+    "#minecraft:fences",
+    "#minecraft:walls",
+    { "id": "minecart-mania-justfatlard:ceiling_activator_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:ceiling_copper_powered_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:ceiling_detector_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:ceiling_powered_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:ceiling_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:ceiling_wooden_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:wall_activator_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:wall_copper_powered_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:wall_detector_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:wall_powered_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:wall_rail", "required": false },
+    { "id": "minecart-mania-justfatlard:wall_wooden_rail", "required": false }
+  ]
+}
