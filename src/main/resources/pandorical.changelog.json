@@ -5,6 +5,10 @@
   ],
   "group": "Building",
   "versions": {
+    "1.2.11": [
+      "A stranger can't take or swap items off a glued shelf any more, not even with a hotbar trade at a powered shelf beside it.",
+      "A stranger can't touch away a glued dragon egg, turn or wake a glued copper golem statue, or strip or break a glued armor stand."
+    ],
     "1.2.7": [
       "Its commands say what they are for, on its page in the mod menu."
     ],
