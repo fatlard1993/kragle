@@ -16,6 +16,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -78,16 +79,23 @@ final class Bottle {
 	private record Splash(List<Spot> spots, int step) {}
 
 	private static final List<Drop> drops = new ArrayList<>();
+	/** Bottles read back from disk, taken away at the end of the tick: not while the world is still taking them in. */
+	private static final List<Entity> strays = new ArrayList<>();
 
 	static void register() {
 		ServerTickEvents.END_LEVEL_TICK.register(Bottle::tick);
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
 			if (entity instanceof Display.ItemDisplay && entity.entityTags().contains(TAG)
-				&& drops.stream().noneMatch(drop -> drop.bottle == entity)) entity.discard();
+				&& drops.stream().noneMatch(drop -> drop.bottle == entity)) strays.add(entity);
+		});
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			strays.forEach(Entity::discard);
+			strays.clear();
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
 			for (Drop drop : drops) drop.bottle.discard();
 			drops.clear();
+			strays.clear();
 		});
 	}
 
