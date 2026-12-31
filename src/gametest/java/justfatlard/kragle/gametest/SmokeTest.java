@@ -1,10 +1,14 @@
 package justfatlard.kragle.gametest;
 
 import java.util.List;
+import justfatlard.kragle.Main;
+import justfatlard.pandorical.gametest.CreativePlacing;
 import justfatlard.pandorical.gametest.Smoke;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Items;
 
 /**
  * This mod loads, its mixins bind, and a world comes up with it installed.
@@ -16,10 +20,14 @@ import net.minecraft.resources.Identifier;
  * worth watching for; at the full level it checks the composed sounds load.
  */
 public final class SmokeTest implements FabricClientGameTest {
+	private static final String MOD_ID = "kragle";
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "kragle", session -> {
+			CreativePlacing.check(session, MOD_ID)
+				.after(CreativeModeTabs.TOOLS_AND_UTILITIES, Items.LEAD, Main.KRAGLE)
+				.verify();
 			// At the full level: the giant bottle's slam and glue holding fast are composed on the client.
 			composed(context, "slam", 2, "the bottle's slam");
 			composed(context, "held", 1, "the glue's hold");
