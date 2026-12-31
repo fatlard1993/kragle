@@ -5,6 +5,9 @@
   ],
   "group": "Building",
   "versions": {
+    "1.2.13": [
+      "A bottle left mid-fall by a stop no longer risks the server as its land loads."
+    ],
     "1.2.12": [
       "Glue keeps strangers' hands off our other mods' blocks too: camera film, mixing desk discs, toys, bonsai, a pie's last slice, rail bends, fence posts and spawners."
     ],
